@@ -116,9 +116,7 @@ class RepositoryHygieneTests(SimpleTestCase):
             self.assertIn(pattern, ignore)
 
     def test_gitmodules_has_no_dangling_gitlink(self):
-        tracked = subprocess.run(
-            ["git", "ls-files", "-s"], cwd=BASE_DIR, capture_output=True, text=True
-        )
+        tracked = subprocess.run(["git", "ls-files", "-s"], cwd=BASE_DIR, capture_output=True, text=True)
         if tracked.returncode != 0:
             self.skipTest("not a git checkout")
         gitlinks = [line.split("\t", 1)[1] for line in tracked.stdout.splitlines() if line.startswith("160000")]

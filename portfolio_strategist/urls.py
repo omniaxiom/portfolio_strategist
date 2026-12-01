@@ -72,9 +72,9 @@ urlpatterns = [
     path("documents/", include(wagtaildocs_urls)),
     path("content/", include(wagtail_urls)),
     path("chat/", include("apps.chat.urls")),
-    path('solutions/', include('apps.solutions.urls', namespace = 'solutions')),
-    path('records/', include('apps.records.urls', namespace = 'records')),
-    path('categories/', include('apps.categories.urls', namespace = 'categories')),
+    path("solutions/", include("apps.solutions.urls", namespace="solutions")),
+    path("records/", include("apps.records.urls", namespace="records")),
+    path("categories/", include("apps.categories.urls", namespace="categories")),
 ]
 
 # Uploaded media (financial documents, receipts) is only served by Django in development.

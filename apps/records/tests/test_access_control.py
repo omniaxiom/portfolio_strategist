@@ -7,6 +7,7 @@ from django.urls import clear_url_caches, reverse
 
 from apps.records.models import FinancialDocument, Receipt
 
+
 def _png_bytes():
     from io import BytesIO
 

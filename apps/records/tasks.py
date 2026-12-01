@@ -1,6 +1,9 @@
-from celery import shared_task
-from .models import FinancialDocument
 import time
+
+from celery import shared_task
+
+from .models import FinancialDocument
+
 
 @shared_task
 def process_financial_document(document_id):

@@ -16,7 +16,7 @@ from pathlib import Path
 import environ
 from django.utils.translation import gettext_lazy
 
-TESSERACT_CMD = '/opt/homebrew/bin/tesseract'
+TESSERACT_CMD = "/opt/homebrew/bin/tesseract"
 
 # Build paths inside the project like this: BASE_DIR / "subdir".
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -41,10 +41,7 @@ else:
 ENABLE_DEBUG_TOOLBAR = env.bool("ENABLE_DEBUG_TOOLBAR", default=False) and "test" not in sys.argv
 
 # Comma-separated list in the ALLOWED_HOSTS environment variable. Never use "*" in production.
-ALLOWED_HOSTS = env.list(
-    "ALLOWED_HOSTS",
-    default=["localhost", "127.0.0.1", "theportfoliostrategist.net"]
-)
+ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=["localhost", "127.0.0.1", "theportfoliostrategist.net"])
 
 
 # Application definition
@@ -392,9 +389,9 @@ EMAIL_BACKEND = "anymail.backends.brevo.EmailBackend"
 # Most production backends will require further customization. The below example uses Mailgun.
 ANYMAIL = {
     "BREVO_API_KEY": env("BREVO_API_KEY", default=""),  # set in the environment, never in git
-      # "BREVO_SEND_DEFAULTS"
-#     "MAILGUN_API_KEY": env("MAILGUN_API_KEY", default=None),
-#     "MAILGUN_SENDER_DOMAIN": env("MAILGUN_SENDER_DOMAIN", default=None),
+    # "BREVO_SEND_DEFAULTS"
+    #     "MAILGUN_API_KEY": env("MAILGUN_API_KEY", default=None),
+    #     "MAILGUN_SENDER_DOMAIN": env("MAILGUN_SENDER_DOMAIN", default=None),
 }
 
 # use in production
@@ -418,7 +415,7 @@ REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [
         "rest_framework.authentication.SessionAuthentication",
         "rest_framework.authentication.BasicAuthentication",
-        'rest_framework.authentication.TokenAuthentication',
+        "rest_framework.authentication.TokenAuthentication",
         "rest_framework_simplejwt.authentication.JWTAuthentication",
     ],
     "DEFAULT_PERMISSION_CLASSES": ("apps.api.permissions.IsAuthenticatedOrHasUserAPIKey",),
