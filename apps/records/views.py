@@ -1,6 +1,7 @@
 import json
 from datetime import datetime
 
+from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
@@ -9,6 +10,7 @@ from .forms import FinancialDocumentForm
 from .models import ExtractedField, FinancialDocument
 
 
+@login_required
 def upload_view(request):
     current_year = datetime.now().year
     year_choices = list(range(2000, current_year + 6))
@@ -19,10 +21,7 @@ def upload_view(request):
     }
     subcategory_options_json = json.dumps(subcategory_options)
 
-    documents = (
-        FinancialDocument.objects.filter(user=request.user)
-        .order_by("record_type", "sub_record_type", "year")
-    )
+    documents = FinancialDocument.objects.filter(user=request.user).order_by("record_type", "sub_record_type", "year")
 
     if request.method == "POST":
         form = FinancialDocumentForm(request.POST, request.FILES)
@@ -36,9 +35,7 @@ def upload_view(request):
 
             extracted_fields = extract_fields_from_document(document.document.path)
             for name, value in extracted_fields:
-                ExtractedField.objects.create(
-                    document=document, field_name=name.strip(), field_value=value.strip()
-                )
+                ExtractedField.objects.create(document=document, field_name=name.strip(), field_value=value.strip())
 
             document.processed = True
             document.save(update_fields=["processed"])
@@ -53,18 +50,20 @@ def upload_view(request):
     for doc in documents:
         if doc.record_type not in organized_docs:
             organized_docs[doc.record_type] = {
-                'label': dict(FinancialDocument.RECORD_TYPE_CHOICES).get(doc.record_type, doc.record_type),
-                'subcategories': {}
+                "label": dict(FinancialDocument.RECORD_TYPE_CHOICES).get(doc.record_type, doc.record_type),
+                "subcategories": {},
             }
 
-        if doc.sub_record_type not in organized_docs[doc.record_type]['subcategories']:
-            subcategory_label = subcategory_options.get(doc.record_type, {}).get(doc.sub_record_type, doc.sub_record_type)
-            organized_docs[doc.record_type]['subcategories'][doc.sub_record_type] = {
-                'label': subcategory_label,
-                'documents': []
+        if doc.sub_record_type not in organized_docs[doc.record_type]["subcategories"]:
+            subcategory_label = subcategory_options.get(doc.record_type, {}).get(
+                doc.sub_record_type, doc.sub_record_type
+            )
+            organized_docs[doc.record_type]["subcategories"][doc.sub_record_type] = {
+                "label": subcategory_label,
+                "documents": [],
             }
 
-        organized_docs[doc.record_type]['subcategories'][doc.sub_record_type]['documents'].append(doc)
+        organized_docs[doc.record_type]["subcategories"][doc.sub_record_type]["documents"].append(doc)
 
     return render(
         request,
@@ -79,10 +78,14 @@ def upload_view(request):
         },
     )
 
+
+@login_required
 def document_list_partial(request):
     documents = FinancialDocument.objects.filter(user=request.user)
     return render(request, "records/partials/document_list.html", {"documents": documents})
 
+
+@login_required
 @require_POST
 def delete_document(request, pk):
     try:
@@ -93,6 +96,7 @@ def delete_document(request, pk):
         return JsonResponse({"status": "error", "message": "Document not found"}, status=404)
 
 
+@login_required
 def personal_details(request, pk):
     document = get_object_or_404(FinancialDocument, pk=pk, user=request.user)
     fields = document.fields.all()
